@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Bubu The Don ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #1c1c1c, #2b2b2b);
+    color: white;
+    text-align: center;
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    margin: 15px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+}
+
+.yes { background: #ff6b6b; color: white; }
+.no { background: #4cd137; color: white; }
+
+.slide {
+    display: none;
+    padding: 40px 20px;
+}
+
+.active {
+    display: block;
+}
+
+img {
+    max-width: 260px;
+    margin-top: 20px;
+}
+
+audio { display: none; }
+
+p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    max-width: 800px;
+    margin: auto;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="slide1">
+    <h1>Are you angry with me? 💔</h1>
+    <button class="yes" onclick="showYes()">YES</button>
+    <button class="no" onclick="showNo()">NO</button>
+</div>
+
+<!-- NO SLIDE -->
+<div class="slide" id="noSlide">
+    <img src="https://media.giphy.com/media/l4FGpP4lxGGgK5CBW/giphy.gif">
+    <p>
+        I know you are angry<br>
+        my cutu putu mutu putu <br>
+        <strong>Bubu 💖</strong>
+    </p>
+</div>
+
+<!-- YES SLIDE -->
+<div class="slide" id="yesSlide">
+    <h2>TUM KAB GUSSA NAHI HOTI HO 😤</h2>
+    <p>Let me say something from my heart…</p>
+</div>
+
+<!-- APOLOGY -->
+<div class="slide" id="apology">
+    <h1>Bubu The Don ❤️</h1>
+
+    <p>
+        I know you’re angry… and I understand why.<br><br>
+
+        This isn’t me trying to explain or defend myself.<br>
+        This is just my heart, speaking honestly to yours.<br><br>
+
+        If I hurt you, I’m deeply sorry.<br>
+        Your feelings matter to me more than my ego.<br><br>
+
+        I miss the warmth, the laughs, the calm we shared.<br>
+        And I still believe in us… even in this silence.
+    </p>
+
+    <img src="photo1.jpg" alt="Memories">
+
+    <p>Always yours ❤️</p>
+</div>
+
+<script>
+function showNo() {
+    hideAll();
+    document.getElementById("noSlide").classList.add("active");
+
+    // ⏳ After 5 seconds, go back to first question
+    setTimeout(() => {
+        hideAll();
+        document.getElementById("slide1").classList.add("active");
+    }, 5000);
+}
+
+function showYes() {
+    hideAll();
+    document.getElementById("yesSlide").classList.add("active");
+
+    setTimeout(() => {
+        hideAll();
+        document.getElementById("apology").classList.add("active");
+    }, 2500);
+}
+
+function hideAll() {
+    document.querySelectorAll(".slide").forEach(slide => {
+        slide.classList.remove("active");
+    });
+}
+</script>
+
+</body>
+</html>
